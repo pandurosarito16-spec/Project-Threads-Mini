@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Threads Mini</title>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar">
+  <h1>Threads Mini</h1>
+  <nav id="nav" aria-label="Menu utama" hidden>
+    <a id="nav-beranda" href="#beranda">Beranda</a>
+    <a id="nav-profil" href="#profil">Profil</a>
+  </nav>
+  <div class="kanan">
+    <tombol-tema></tombol-tema>
+    <button id="keluar" type="button" hidden>Keluar</button>
+  </div>
+</header>
+
+<main>
+  <section id="halaman-login" class="panel" aria-labelledby="jl">
+    <h2 id="jl">Masuk</h2>
+    <p id="pesan-auth" class="ok" role="status"></p>
+    <form-login></form-login>
+    <form-daftar hidden></form-daftar>
+    <button id="ganti-form" class="tautan" type="button">Belum punya akun? Daftar</button>
+  </section>
+
+  <section id="halaman-beranda" aria-labelledby="jb" hidden>
+    <div class="judul-baris"><h2 id="jb">Beranda</h2><button id="muat-ulang" type="button">Muat ulang</button></div>
+    <form id="form-post" class="panel" novalidate>
+      <label for="isi">Apa yang baru?</label>
+      <textarea id="isi" rows="3" placeholder="Mulai thread..."></textarea>
+      <div id="pratinjau" class="pratinjau"></div>
+      <div class="baris">
+        <label class="tombol-file">Foto atau video<input id="berkas" class="sr" type="file" accept="image/*,video/*" multiple></label>
+        <span id="hitung">0/280</span>
+        <span class="err" id="e-isi" aria-live="polite"></span>
+        <button class="utama" type="submit">Posting</button>
+      </div>
+    </form>
+    <div id="feed"></div>
+  </section>
+
+  <section id="halaman-profil" aria-labelledby="jp" hidden>
+    <div class="judul-baris"><h2 id="jp">Profil</h2></div>
+    <div class="panel kepala-profil">
+      <div id="p-avatar" class="avatar besar" aria-hidden="true"></div>
+      <div><strong id="p-nama"></strong><br><span id="p-user"></span><br><span id="p-email"></span></div>
+    </div>
+    <dl class="statistik">
+      <div><dt>Postingan</dt><dd id="p-jumlah">0</dd></div>
+      <div><dt>Suka diterima</dt><dd id="p-suka">0</dd></div>
+      <div><dt>Media</dt><dd id="p-media">0</dd></div>
+    </dl>
+    <h3>Postingan saya</h3>
+    <div id="daftar-profil"></div>
+    <button id="reset" class="tautan" type="button">Reset data</button>
+  </section>
+</main>
+
+<script src="komponen.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
